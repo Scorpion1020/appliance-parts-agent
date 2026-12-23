@@ -87,12 +87,13 @@ cd PartSelectChatAgent
 npm test
 npm run build
 
-# 后端单元测试（68 项，含纯 Python 证据工具、原生调用重试、SSE、Prompt Injection 对抗、反馈与指标）
+# 后端单元测试（70 项，含纯 Python 证据工具、原生调用重试、SSE、Prompt Injection 对抗、混合检索与指标）
 cd ShoppingAgent
 python -m pytest -q
 
-# 40 条中英双语检索基准评测（Recall@1 / Recall@3 / MRR / 负样本拒答率）
+# 40 条中英双语检索基准评测（默认 bm25；安装 retrieval 依赖并构建向量索引后支持 --mode ablation）
 python -m app.agent.eval_benchmark --output ../PartSelectChatAgent/evals/reports/retrieval-benchmark-v2.json
+python -m app.agent.eval_benchmark --mode ablation --output ../PartSelectChatAgent/evals/reports/retrieval-ablation-v3.json
 ```
 
 ---

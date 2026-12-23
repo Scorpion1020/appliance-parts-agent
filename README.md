@@ -6,7 +6,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
 [![MCP](https://img.shields.io/badge/FastMCP-Read--Only_Tools-6E40C9)](https://modelcontextprotocol.io/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Tests](https://img.shields.io/badge/Automated_Tests-130_Passing-brightgreen)](#验证与评测结果)
+[![Tests](https://img.shields.io/badge/Automated_Tests-132_Passing-brightgreen)](#验证与评测结果)
 
 面向冰箱与洗碗机维修配件场景的垂直领域 AI Agent 全栈应用，采用 **Next.js 15 + React 19（前端与会话代理）** 和 **FastAPI + Python LangGraph（智能体编排、检索与持久化）** 前后端分离架构，并提供独立的只读 **MCP（Model Context Protocol）** 接口。
 
@@ -46,25 +46,25 @@
 
 ## 验证与评测结果
 
-### 1. 自动化测试（共 130 项全通过）
+### 1. 自动化测试（共 132 项通过）
 
 | 模块 | 测试框架 | 结果 | 核心覆盖范围 |
 | :--- | :--- | :--- | :--- |
-| **后端服务** (`ShoppingAgent`) | `pytest` | **68 / 68 通过** | 证据有效期与冲突校验、原生 Tool Calling 与 503 重试、SSE 流式接口、Prompt Injection 与重复调用防护、40 条双语检索基准、用户反馈与指标、幂等购物车事务 |
+| **后端服务** (`ShoppingAgent`) | `pytest` | **70 / 70 通过** | 证据有效期与冲突校验、原生 Tool Calling 与 503 重试、SSE 流式接口、Prompt Injection 与重复调用防护、BM25 与混合检索越界/双语测试（未装可选 `fastembed` 时自动跳过向量条目）、40 条双语检索基准、用户反馈与指标、幂等购物车事务 |
 | **前端与代理** (`PartSelectChatAgent`) | `npm test` | **62 / 62 通过** | 确认式加购与 409 上下文失效拦截、会话租约与恢复、知识库一致性校验、证据 UI 展示、中文交互适配 |
 | **前端生产构建** | `npm run build` | **零报错通过** | Next.js 15 静态类型检查、`knowledge:check`、`/api/chat/stream` 等路由编译 |
 
-### 2. 中英双语检索基准评测（40 条用例）
+### 2. 中英双语检索基准与 3 路消融评测（40 条用例）
 
-覆盖 20 条英文正向问法、14 条原生中文问法及 6 条越界家电 / 未收录品牌 / 空查询负样本（完整报告见 [retrieval-benchmark-v2.json](PartSelectChatAgent/evals/reports/retrieval-benchmark-v2.json)）：
+覆盖 20 条英文正向问法、14 条原生中文问法及 6 条越界家电 / 未收录品牌 / 空查询负样本（完整报告见 [retrieval-benchmark-v2.json](PartSelectChatAgent/evals/reports/retrieval-benchmark-v2.json) 与 [retrieval-ablation-v3.json](PartSelectChatAgent/evals/reports/retrieval-ablation-v3.json)）：
 
-| 评测指标 | 实测结果 | 说明 |
-| :--- | :--- | :--- |
-| `Recall@1` | **97.06%** (33/34) | 正样本 Top-1 命中率 |
-| `Recall@3` | **100.0%** (34/34) | 正样本 Top-3 命中率 |
-| `MRR` | **0.9804** | 平均倒数排名 |
-| **负样本拒答率** | **100.0%** (6/6) | 修复越界通用词误召回后，由 **66.67% → 100.0%** |
-| 检索延迟（P50 / P95） | **0.05 ms / 0.09 ms** | 本地 BM25 检索耗时 |
+| 检索方案 | 英文正向 Top-1（20条） | 中文正向 Top-1（14条） | `Recall@1`（34条） | `Recall@3` | `MRR` | 负样本拒答率（6条） | 查询 P50 / P95 延迟 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **BM25（+双语同义改写）** | 100.0% (20/20) | 92.86% (13/14) | **97.06%** (33/34) | **100.0%** | **0.9804** | **100.0%** (6/6) | **0.079 ms / 0.181 ms** |
+| **纯向量 (`BGE-small-en-v1.5`)** | 95.0% (19/20) | 100.0% (14/14) | **97.06%** (33/34) | **100.0%** | **0.9853** | **100.0%** (6/6) | 12.004 ms / 47.899 ms |
+| **混合检索 (BM25 + BGE + RRF)** | **100.0%** (20/20) | **100.0%** (14/14) | **100.0%** (34/34) | **100.0%** | **1.0000** | **100.0%** (6/6) | 22.002 ms / 54.824 ms |
+
+注：首次加载本地 ONNX 模型耗时约 `2.36 s`，上表为预热后单次查询耗时；修复越界通用词误召回后，负样本拒答率由 **66.67% → 100.0%**。此外，在口语化改写英文留出集（`eval_retrieval.py`）中，`original`（11 条）上 Hybrid 将通过数由 **9/11 提升至 10/11**，`closeout`（20 条）上 BM25 与 Hybrid 均为 **19/20**。
 
 详细联调记录见 [验证与联调报告](PartSelectChatAgent/docs/closeout-report.md)。
 
@@ -107,11 +107,12 @@
 ### 运行测试、评测与 MCP 验证
 
 ```bash
-# 后端 68 项单元测试
+# 后端 70 项单元测试（含混合检索与越界拦截测试）
 cd ShoppingAgent && python -m pytest -q
 
-# 40 条中英双语检索基准评测
+# 40 条中英双语检索基准评测（默认 bm25；可选 --mode ablation 跑三路消融）
 cd ShoppingAgent && python -m app.agent.eval_benchmark
+cd ShoppingAgent && python -m app.agent.eval_benchmark --mode ablation --output ../PartSelectChatAgent/evals/reports/retrieval-ablation-v3.json
 
 # 独立只读 MCP 服务校验（需先 pip install -e ".[mcp]"）
 cd ShoppingAgent && python -m app.agent.check_mcp
@@ -131,7 +132,7 @@ cd PartSelectChatAgent && npm test && npm run build
 ├── ShoppingAgent/                    # FastAPI + Python LangGraph 后端服务
 │   ├── app/agent/                    # 有界状态图、原生模型客户端、证据工具、双语 RAG、FastMCP、评测脚本
 │   ├── app/cart/ & app/conversation/ # SQLite 幂等购物车、会话状态、租约、反馈与指标聚合
-│   └── tests/                        # 68 项后端单元测试（含 Prompt Injection 对抗测试）
+│   └── tests/                        # 70 项后端单元测试（含 Prompt Injection 与混合检索测试）
 └── PartSelectChatAgent/              # Next.js 15 + React 19 前端与会话代理层
     ├── app/ & components/            # 流式聊天 UI、确认式卡片、反馈与运行指标看板
     ├── knowledge/ & evals/           # 厂家维护知识库与中英双语评测基准

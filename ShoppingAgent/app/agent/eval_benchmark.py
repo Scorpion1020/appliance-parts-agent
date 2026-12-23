@@ -62,8 +62,52 @@ BENCHMARK_CASES: list[dict[str, Any]] = [
 ]
 
 
-def run_benchmark() -> dict[str, Any]:
+def _resolve_searcher(mode: str):
+    if mode == "bm25":
+        return search_index, None
+    if mode in {"vector", "hybrid"}:
+        from app.agent.vector_search import embedding_model, hybrid_search, vector_search
+
+        t_load = time.perf_counter()
+        embedding_model()
+        load_ms = round((time.perf_counter() - t_load) * 1000, 3)
+        return (vector_search if mode == "vector" else hybrid_search), load_ms
+    raise ValueError(f"Unsupported benchmark mode: {mode}")
+
+
+def _compute_group_metrics(details: list[dict[str, Any]]) -> dict[str, Any]:
+    groups: dict[str, dict[str, Any]] = {}
+    for item in details:
+        grp = item["group"]
+        bucket = groups.setdefault(grp, {"cases": 0, "passed": 0, "_r1": 0, "_r3": 0, "_mrr": 0.0, "_is_pos": "expected_doc" in item})
+        bucket["cases"] += 1
+        if item["passed"]:
+            bucket["passed"] += 1
+        if bucket["_is_pos"]:
+            rank = item.get("rank")
+            if rank == 1:
+                bucket["_r1"] += 1
+            if rank is not None and rank <= 3:
+                bucket["_r3"] += 1
+                bucket["_mrr"] += 1.0 / rank
+    out: dict[str, Any] = {}
+    for grp, b in groups.items():
+        n = b["cases"]
+        if b["_is_pos"]:
+            out[grp] = {
+                "cases": n,
+                "recall_at_1": round(b["_r1"] / n, 4),
+                "recall_at_3": round(b["_r3"] / n, 4),
+                "mrr": round(b["_mrr"] / n, 4),
+            }
+        else:
+            out[grp] = {"cases": n, "negative_refusal_rate": round(b["passed"] / n, 4)}
+    return out
+
+
+def run_benchmark(mode: str = "bm25") -> dict[str, Any]:
     index = load_index()
+    search_fn, model_load_ms = _resolve_searcher(mode)
     latencies_ms: list[float] = []
     positive_total = 0
     recall_at_1 = 0
@@ -75,7 +119,7 @@ def run_benchmark() -> dict[str, Any]:
 
     for case in BENCHMARK_CASES:
         t0 = time.perf_counter()
-        result = search_index(index, case["query"], case["appliance"])
+        result = search_fn(index, case["query"], case["appliance"])
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 3)
         latencies_ms.append(elapsed_ms)
         hit_docs = [hit["documentId"] for hit in result["hits"]]
@@ -120,7 +164,8 @@ def run_benchmark() -> dict[str, Any]:
 
     sorted_lat = sorted(latencies_ms)
     p95_idx = min(len(sorted_lat) - 1, int(len(sorted_lat) * 0.95))
-    return {
+    report: dict[str, Any] = {
+        "mode": mode,
         "indexVersion": index["indexVersion"],
         "documentCount": len(index["documents"]),
         "chunkCount": len(index["chunks"]),
@@ -135,16 +180,60 @@ def run_benchmark() -> dict[str, Any]:
             "p50_latency_ms": round(statistics.median(sorted_lat), 3),
             "p95_latency_ms": round(sorted_lat[p95_idx], 3),
         },
+        "groupMetrics": _compute_group_metrics(details),
         "details": details,
+    }
+    if model_load_ms is not None:
+        report["modelLoadMs"] = model_load_ms
+    return report
+
+
+def run_ablation() -> dict[str, Any]:
+    reports = {m: run_benchmark(m) for m in ("bm25", "vector", "hybrid")}
+    by_mode_case = {m: {d["id"]: d for d in rep["details"]} for m, rep in reports.items()}
+    diffs = []
+    for case in BENCHMARK_CASES:
+        cid = case["id"]
+        bm, ve, hy = by_mode_case["bm25"][cid], by_mode_case["vector"][cid], by_mode_case["hybrid"][cid]
+        key_bm = (bm.get("passed"), bm.get("rank"), bm.get("actual_status"))
+        key_ve = (ve.get("passed"), ve.get("rank"), ve.get("actual_status"))
+        key_hy = (hy.get("passed"), hy.get("rank"), hy.get("actual_status"))
+        if len({key_bm, key_ve, key_hy}) > 1:
+            diffs.append({
+                "id": cid,
+                "group": case["group"],
+                "query": case["query"],
+                "bm25": {"passed": bm["passed"], "rank": bm.get("rank"), "status": bm.get("actual_status"), "top_docs": bm.get("top_docs")},
+                "vector": {"passed": ve["passed"], "rank": ve.get("rank"), "status": ve.get("actual_status"), "top_docs": ve.get("top_docs")},
+                "hybrid": {"passed": hy["passed"], "rank": hy.get("rank"), "status": hy.get("actual_status"), "top_docs": hy.get("top_docs")},
+            })
+    first = reports["bm25"]
+    return {
+        "mode": "ablation",
+        "indexVersion": first["indexVersion"],
+        "documentCount": first["documentCount"],
+        "chunkCount": first["chunkCount"],
+        "totalCases": first["totalCases"],
+        "comparison": {
+            m: {
+                "metrics": rep["metrics"],
+                "groupMetrics": rep["groupMetrics"],
+                **({"modelLoadMs": rep["modelLoadMs"]} if "modelLoadMs" in rep else {}),
+            }
+            for m, rep in reports.items()
+        },
+        "caseDiffs": diffs,
+        "reports": reports,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["bm25", "vector", "hybrid", "ablation"], default="bm25")
     parser.add_argument("--output", type=str, default="")
     args = parser.parse_args()
-    report = run_benchmark()
-    summary = {k: v for k, v in report.items() if k != "details"}
+    report = run_ablation() if args.mode == "ablation" else run_benchmark(args.mode)
+    summary = {k: v for k, v in report.items() if k not in {"details", "reports"}}
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if args.output:
         out_path = Path(args.output)

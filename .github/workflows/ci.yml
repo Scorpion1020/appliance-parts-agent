@@ -27,7 +27,7 @@ jobs:
         run: python -m pip install -r requirements-dev.lock && python -m pip install --no-deps -e .
       - name: Verify catalog resources
         run: test -f data/parts-catalog.json && test -f data/evidence-data.json
-      - name: Run pytest suite (68 tests)
+      - name: Run pytest suite
         run: python -m pytest -q
       - name: Run 40-case bilingual retrieval benchmark
         run: python -m app.agent.eval_benchmark

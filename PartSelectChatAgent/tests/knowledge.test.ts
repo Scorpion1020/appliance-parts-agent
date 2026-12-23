@@ -94,12 +94,17 @@ test("limits and unsafe citation URLs are rejected", () => {
 
 test("knowledge evidence UI identifies summaries, version and safety without live verification claims", () => {
   const result = searchKnowledgeIndex(index, "condenser");
-  const html = renderToStaticMarkup(createElement(KnowledgeEvidence, { searches: [result] }));
-  assert.match(html, /人工整理摘要/);
-  assert.match(html, /文档版本/);
-  assert.match(html, /Disconnect electrical power/);
-  assert.match(html, /不代表可信度/);
-  assert.doesNotMatch(html, /Verified live/);
+  const defaultHtml = renderToStaticMarkup(createElement(KnowledgeEvidence, { searches: [result] }));
+  assert.match(defaultHtml, /人工整理摘要/);
+  assert.doesNotMatch(defaultHtml, /文档版本/);
+  assert.doesNotMatch(defaultHtml, /Verified live/);
+
+  const debugHtml = renderToStaticMarkup(createElement(KnowledgeEvidence, { searches: [result], showDebug: true }));
+  assert.match(debugHtml, /人工整理摘要/);
+  assert.match(debugHtml, /文档版本/);
+  assert.match(debugHtml, /Disconnect electrical power/);
+  assert.match(debugHtml, /不代表可信度/);
+  assert.doesNotMatch(debugHtml, /Verified live/);
 });
 
 test("explicit knowledge command works without model or network and never asserts compatibility", async () => {

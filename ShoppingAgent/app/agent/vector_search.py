@@ -51,12 +51,34 @@ def build_vectors() -> dict:
     return {"chunks": len(matrix), "dimensions": matrix.shape[1], "model": MODEL, "indexVersion": index["indexVersion"]}
 
 
-def hybrid_search(index: dict, query: str, appliance: str | None = None) -> dict:
-    from app.agent.knowledge import search_index, tokenize
-    lexical = search_index(index, query, appliance)
-    base = {**lexical, "method": "hybrid", "embeddingModel": MODEL}
-    if lexical["status"] == "insufficient_query":
-        return base
+def _format_hit(doc: dict, chunk: dict, score: float) -> dict:
+    return {
+        "chunkId": chunk["id"],
+        "documentId": doc["id"],
+        "documentVersion": chunk["documentVersion"],
+        "title": doc["title"],
+        "heading": chunk["heading"],
+        "summary": chunk["text"],
+        "sourceUrl": doc["url"],
+        "reviewedAt": doc["reviewedAt"],
+        "sourceKind": doc["sourceKind"],
+        "scope": doc["scope"],
+        "safety": doc["safety"],
+        "score": score,
+    }
+
+
+def _vector_candidates(index: dict, query: str, normalized: str, appliance: str | None = None) -> list[tuple[float, dict]] | None:
+    from app.agent.knowledge import KNOWN_EXTERNAL_BRANDS, OUT_OF_SCOPE_APPLIANCES, tokenize
+
+    if OUT_OF_SCOPE_APPLIANCES.search(query):
+        return None
+    documents = {doc["id"]: doc for doc in index["documents"]}
+    known_brands = sorted({str(doc.get("brand") or "").strip() for doc in index["documents"] if doc.get("brand")})
+    brands = [brand for brand in known_brands if re.search(r"\b" + re.escape(brand) + r"\b", normalized, re.I)]
+    if not brands and KNOWN_EXTERNAL_BRANDS.search(query):
+        return None
+
     try:
         import numpy as np
         with np.load(vector_path(), allow_pickle=False) as artifact:
@@ -64,15 +86,14 @@ def hybrid_search(index: dict, query: str, appliance: str | None = None) -> dict
             matrix = artifact["vectors"]
         if metadata != {"model": MODEL, "indexVersion": index["indexVersion"], "chunkIds": [chunk["id"] for chunk in index["chunks"]]}:
             raise ValueError("Stale vector index")
-        query_vector = normalize(list(embedding_model().query_embed([query])))[0]
+        query_vector = normalize(list(embedding_model().query_embed([normalized])))[0]
         if matrix.shape != (len(index["chunks"]), len(query_vector)) or not np.isfinite(matrix).all():
             raise ValueError("Invalid vector index")
         similarities = matrix @ query_vector
     except (ImportError, OSError, ValueError, RuntimeError, KeyError):
         raise AgentToolError("vector_index_unavailable", "Local vector resources are missing or stale. Build them explicitly or configure bm25; no automatic download or silent fallback occurred.", 503) from None
-    documents = {doc["id"]: doc for doc in index["documents"]}
-    identifiers = [term for term in tokenize(query) if re.search(r"[a-z]", term) and re.search(r"\d", term)]
-    brands = [brand for brand in ("Whirlpool", "GE") if re.search(r"\b" + brand + r"\b", query, re.I)]
+
+    identifiers = [term for term in tokenize(normalized) if re.search(r"[a-z]", term) and re.search(r"\d", term)]
     candidates = []
     for position, chunk in enumerate(index["chunks"]):
         doc = documents[chunk["documentId"]]
@@ -84,15 +105,43 @@ def hybrid_search(index: dict, query: str, appliance: str | None = None) -> dict
         if similarities[position] >= 0.65:
             candidates.append((float(similarities[position]), chunk))
     candidates.sort(key=lambda item: (-item[0], item[1]["id"]))
+    return candidates
+
+
+def vector_search(index: dict, query: str, appliance: str | None = None) -> dict:
+    from app.agent.knowledge import BROAD_TERMS, rewrite_query, tokenize
+
+    normalized = rewrite_query(query)
+    terms = list(dict.fromkeys(tokenize(normalized)))
+    topical = [term for term in terms if term not in BROAD_TERMS]
+    base = {"indexVersion": index["indexVersion"], "method": "vector", "embeddingModel": MODEL, "rewrittenQuery": normalized}
+    if not topical:
+        return {**base, "status": "insufficient_query", "hits": []}
+    candidates = _vector_candidates(index, query, normalized, appliance)
+    if candidates is None:
+        return {**base, "status": "no_evidence", "hits": []}
+    documents = {doc["id"]: doc for doc in index["documents"]}
+    hits = [_format_hit(documents[chunk["documentId"]], chunk, round(score, 4)) for score, chunk in candidates[:3]]
+    return {**base, "status": "found" if hits else "no_evidence", "hits": hits}
+
+
+def hybrid_search(index: dict, query: str, appliance: str | None = None) -> dict:
+    from app.agent.knowledge import search_index
+    lexical = search_index(index, query, appliance)
+    base = {**lexical, "method": "hybrid", "embeddingModel": MODEL}
+    if lexical["status"] == "insufficient_query":
+        return base
+    candidates = _vector_candidates(index, query, lexical["rewrittenQuery"], appliance)
+    if candidates is None:
+        return {**base, "status": "no_evidence", "hits": []}
+    documents = {doc["id"]: doc for doc in index["documents"]}
     hits = {hit["chunkId"]: dict(hit) for hit in lexical["hits"]}
     scores = {hit["chunkId"]: 1 / (60 + rank) for rank, hit in enumerate(lexical["hits"], 1)}
     for rank, (_, chunk) in enumerate(candidates[:3], 1):
         doc = documents[chunk["documentId"]]
         scores[chunk["id"]] = scores.get(chunk["id"], 0) + 1 / (60 + rank)
         if chunk["id"] not in hits:
-            hits[chunk["id"]] = {"chunkId": chunk["id"], "documentId": doc["id"], "documentVersion": chunk["documentVersion"],
-                "title": doc["title"], "heading": chunk["heading"], "summary": chunk["text"], "sourceUrl": doc["url"],
-                "reviewedAt": doc["reviewedAt"], "sourceKind": doc["sourceKind"], "scope": doc["scope"], "safety": doc["safety"]}
+            hits[chunk["id"]] = _format_hit(doc, chunk, 0.0)
     ranked = sorted(hits, key=lambda key: (-scores[key], key))[:3]
     return {**base, "status": "found" if ranked else "no_evidence", "hits": [{**hits[key], "score": round(scores[key], 6)} for key in ranked]}
 

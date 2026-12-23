@@ -59,13 +59,19 @@ test("mixed tool findings remain visible even when the final intent is compatibi
       ? { intent: "installation_guide", tool: name, message: "Demo steps for PS11752778", steps: ["Disconnect power before inspection."] }
       : compatibility
   });
-  const html = renderToStaticMarkup(createElement(MessageBubble, {
+  const defaultHtml = renderToStaticMarkup(createElement(MessageBubble, {
     message: { id: "mixed", role: "assistant", content: result.response.message, response: result.response },
     onViewInstallationGuide: () => {}, onCheckCompatibility: () => {}
   }));
-  assert.match(html, /Disconnect power before inspection/);
-  assert.match(html, /Demo steps for PS11752778/);
-  assert.match(html, /查看执行过程/);
+  assert.match(defaultHtml, /Disconnect power before inspection/);
+  assert.match(defaultHtml, /Demo steps for PS11752778/);
+  assert.doesNotMatch(defaultHtml, /查看执行过程/);
+
+  const debugHtml = renderToStaticMarkup(createElement(MessageBubble, {
+    message: { id: "mixed", role: "assistant", content: result.response.message, response: result.response },
+    onViewInstallationGuide: () => {}, onCheckCompatibility: () => {}, showDebug: true
+  }));
+  assert.match(debugHtml, /查看执行过程/);
   assert.equal(result.response.steps, undefined);
 });
 

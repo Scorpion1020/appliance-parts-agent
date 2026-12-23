@@ -4,10 +4,13 @@ import asyncio
 import json
 from pathlib import Path
 
+import pytest
+
 from app.agent.eval_benchmark import run_benchmark
 from app.agent.graph import execute_graph
 from app.agent.knowledge import load_index, search_index
 from app.agent.models import AgentRequest
+from app.agent.vector_search import hybrid_search, vector_path
 from app.catalog.repository import CatalogRepository
 from app.catalog.service import CatalogService
 
@@ -97,3 +100,34 @@ def test_duplicate_tool_call_is_blocked_and_recovers(monkeypatch):
     )
     assert [step["status"] for step in result["response"]["trace"]] == ["ok", "error", "ok"]
     assert result["response"]["products"][0]["partNumber"] == "PS11752778"
+
+
+def test_hybrid_search_enforces_refusal_guards():
+    index = load_index()
+    microwave = hybrid_search(index, "microwave turntable motor replacement", None)
+    assert microwave["status"] == "no_evidence"
+    assert microwave["hits"] == []
+
+    samsung = hybrid_search(index, "Samsung refrigerator error code 22E", "refrigerator")
+    assert samsung["status"] == "no_evidence"
+    assert samsung["hits"] == []
+
+    broad = hybrid_search(index, "dishwasher help", "dishwasher")
+    assert broad["status"] == "insufficient_query"
+    assert broad["hits"] == []
+
+
+def test_hybrid_search_bilingual_and_benchmark():
+    pytest.importorskip("fastembed")
+    if not vector_path().exists():
+        pytest.skip("Local vector index not built")
+    index = load_index()
+    drain = hybrid_search(index, "GE洗碗机不排水积水怎么办", "dishwasher")
+    assert drain["status"] == "found"
+    assert drain["hits"][0]["documentId"] == "ge-dishwasher-drain"
+
+    report = run_benchmark("hybrid")
+    metrics = report["metrics"]
+    assert metrics["recall_at_3"] >= 0.95
+    assert metrics["recall_at_1"] >= 0.85
+    assert metrics["negative_refusal_rate"] == 1.0

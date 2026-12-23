@@ -1,0 +1,1744 @@
+{
+  "mode": "ablation",
+  "indexVersion": "1c0901a695ad224e53eaa3b2bfae8f6a813dd2052ec22fff195bac25f0d72485",
+  "documentCount": 15,
+  "chunkCount": 30,
+  "totalCases": 40,
+  "comparison": {
+    "bm25": {
+      "metrics": {
+        "recall_at_1": 0.9706,
+        "recall_at_3": 1.0,
+        "mrr": 0.9804,
+        "negative_refusal_rate": 1.0,
+        "p50_latency_ms": 0.079,
+        "p95_latency_ms": 0.181
+      },
+      "groupMetrics": {
+        "en_positive": {
+          "cases": 20,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "zh_bilingual": {
+          "cases": 14,
+          "recall_at_1": 0.9286,
+          "recall_at_3": 1.0,
+          "mrr": 0.9524
+        },
+        "negative_refusal": {
+          "cases": 6,
+          "negative_refusal_rate": 1.0
+        }
+      }
+    },
+    "vector": {
+      "metrics": {
+        "recall_at_1": 0.9706,
+        "recall_at_3": 1.0,
+        "mrr": 0.9853,
+        "negative_refusal_rate": 1.0,
+        "p50_latency_ms": 12.004,
+        "p95_latency_ms": 47.899
+      },
+      "groupMetrics": {
+        "en_positive": {
+          "cases": 20,
+          "recall_at_1": 0.95,
+          "recall_at_3": 1.0,
+          "mrr": 0.975
+        },
+        "zh_bilingual": {
+          "cases": 14,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "negative_refusal": {
+          "cases": 6,
+          "negative_refusal_rate": 1.0
+        }
+      },
+      "modelLoadMs": 2363.612
+    },
+    "hybrid": {
+      "metrics": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "negative_refusal_rate": 1.0,
+        "p50_latency_ms": 22.002,
+        "p95_latency_ms": 54.824
+      },
+      "groupMetrics": {
+        "en_positive": {
+          "cases": 20,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "zh_bilingual": {
+          "cases": 14,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "negative_refusal": {
+          "cases": 6,
+          "negative_refusal_rate": 1.0
+        }
+      },
+      "modelLoadMs": 0.002
+    }
+  },
+  "caseDiffs": [
+    {
+      "id": "en-19",
+      "group": "en_positive",
+      "query": "plastic dishes still wet after heated dry",
+      "bm25": {
+        "passed": true,
+        "rank": 1,
+        "status": null,
+        "top_docs": [
+          "whirlpool-dishwasher-drying",
+          "whirlpool-dishwasher-drying",
+          "whirlpool-dishwasher-filter"
+        ]
+      },
+      "vector": {
+        "passed": true,
+        "rank": 2,
+        "status": null,
+        "top_docs": [
+          "ge-dishwasher-cleaning",
+          "whirlpool-dishwasher-drying",
+          "whirlpool-dishwasher-drying"
+        ]
+      },
+      "hybrid": {
+        "passed": true,
+        "rank": 1,
+        "status": null,
+        "top_docs": [
+          "whirlpool-dishwasher-drying",
+          "whirlpool-dishwasher-drying",
+          "ge-dishwasher-cleaning"
+        ]
+      }
+    },
+    {
+      "id": "zh-03",
+      "group": "zh_bilingual",
+      "query": "GE冰箱门关不严怎么办",
+      "bm25": {
+        "passed": true,
+        "rank": 3,
+        "status": null,
+        "top_docs": [
+          "ge-refrigerator-cooling",
+          "whirlpool-refrigerator-frost",
+          "ge-refrigerator-door"
+        ]
+      },
+      "vector": {
+        "passed": true,
+        "rank": 1,
+        "status": null,
+        "top_docs": [
+          "ge-refrigerator-door",
+          "ge-refrigerator-door",
+          "ge-refrigerator-dispenser"
+        ]
+      },
+      "hybrid": {
+        "passed": true,
+        "rank": 1,
+        "status": null,
+        "top_docs": [
+          "ge-refrigerator-door",
+          "ge-refrigerator-cooling",
+          "ge-refrigerator-door"
+        ]
+      }
+    }
+  ],
+  "reports": {
+    "bm25": {
+      "mode": "bm25",
+      "indexVersion": "1c0901a695ad224e53eaa3b2bfae8f6a813dd2052ec22fff195bac25f0d72485",
+      "documentCount": 15,
+      "chunkCount": 30,
+      "totalCases": 40,
+      "positiveCases": 34,
+      "negativeCases": 6,
+      "metrics": {
+        "recall_at_1": 0.9706,
+        "recall_at_3": 1.0,
+        "mrr": 0.9804,
+        "negative_refusal_rate": 1.0,
+        "p50_latency_ms": 0.079,
+        "p95_latency_ms": 0.181
+      },
+      "groupMetrics": {
+        "en_positive": {
+          "cases": 20,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "zh_bilingual": {
+          "cases": 14,
+          "recall_at_1": 0.9286,
+          "recall_at_3": 1.0,
+          "mrr": 0.9524
+        },
+        "negative_refusal": {
+          "cases": 6,
+          "negative_refusal_rate": 1.0
+        }
+      },
+      "details": [
+        {
+          "id": "en-01",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-start",
+          "top_docs": [
+            "ge-dishwasher-start",
+            "ge-dishwasher-start",
+            "ge-dishwasher-cleaning"
+          ],
+          "elapsed_ms": 0.473
+        },
+        {
+          "id": "en-02",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-cooling",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 0.155
+        },
+        {
+          "id": "en-03",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-door",
+          "top_docs": [
+            "ge-refrigerator-door",
+            "ge-refrigerator-door",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 0.11
+        },
+        {
+          "id": "en-04",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-noise",
+          "top_docs": [
+            "ge-refrigerator-noise",
+            "ge-refrigerator-noise"
+          ],
+          "elapsed_ms": 0.071
+        },
+        {
+          "id": "en-05",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 0.079
+        },
+        {
+          "id": "en-06",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-filter",
+          "top_docs": [
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.072
+        },
+        {
+          "id": "en-07",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 0.066
+        },
+        {
+          "id": "en-08",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-water-filter"
+          ],
+          "elapsed_ms": 0.08
+        },
+        {
+          "id": "en-09",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-water-filter",
+          "top_docs": [
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 0.09
+        },
+        {
+          "id": "en-10",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-frost",
+          "top_docs": [
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 0.071
+        },
+        {
+          "id": "en-11",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.072
+        },
+        {
+          "id": "en-12",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-odor",
+          "top_docs": [
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-drying"
+          ],
+          "elapsed_ms": 0.074
+        },
+        {
+          "id": "en-13",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 0.079
+        },
+        {
+          "id": "en-14",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-leaking",
+          "top_docs": [
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-start"
+          ],
+          "elapsed_ms": 0.081
+        },
+        {
+          "id": "en-15",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-dispenser",
+          "top_docs": [
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-noise"
+          ],
+          "elapsed_ms": 0.072
+        },
+        {
+          "id": "en-16",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 0.073
+        },
+        {
+          "id": "en-17",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 0.073
+        },
+        {
+          "id": "en-18",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-water-filter",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 0.125
+        },
+        {
+          "id": "en-19",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-filter"
+          ],
+          "elapsed_ms": 0.099
+        },
+        {
+          "id": "en-20",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.166
+        },
+        {
+          "id": "zh-01",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "whirlpool-dishwasher-odor",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 0.181
+        },
+        {
+          "id": "zh-02",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-noise",
+          "top_docs": [
+            "ge-refrigerator-noise",
+            "ge-refrigerator-noise"
+          ],
+          "elapsed_ms": 0.081
+        },
+        {
+          "id": "zh-03",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 3,
+          "expected_doc": "ge-refrigerator-door",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "whirlpool-refrigerator-frost",
+            "ge-refrigerator-door"
+          ],
+          "elapsed_ms": 0.093
+        },
+        {
+          "id": "zh-04",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 0.068
+        },
+        {
+          "id": "zh-05",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-filter",
+          "top_docs": [
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.167
+        },
+        {
+          "id": "zh-06",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-water-filter"
+          ],
+          "elapsed_ms": 0.103
+        },
+        {
+          "id": "zh-07",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-water-filter",
+          "top_docs": [
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 0.091
+        },
+        {
+          "id": "zh-08",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-frost",
+          "top_docs": [
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 0.095
+        },
+        {
+          "id": "zh-09",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.077
+        },
+        {
+          "id": "zh-10",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-odor",
+          "top_docs": [
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter"
+          ],
+          "elapsed_ms": 0.072
+        },
+        {
+          "id": "zh-11",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-leaking",
+          "top_docs": [
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.096
+        },
+        {
+          "id": "zh-12",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-cleaning",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 0.111
+        },
+        {
+          "id": "zh-13",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-start",
+          "top_docs": [
+            "ge-dishwasher-start",
+            "ge-dishwasher-start",
+            "ge-dishwasher-cleaning"
+          ],
+          "elapsed_ms": 0.064
+        },
+        {
+          "id": "zh-14",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-cooling",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-cooling",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 0.079
+        },
+        {
+          "id": "neg-01",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.019
+        },
+        {
+          "id": "neg-02",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.019
+        },
+        {
+          "id": "neg-03",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.034
+        },
+        {
+          "id": "neg-04",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.052
+        },
+        {
+          "id": "neg-05",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "insufficient_query",
+          "actual_status": "insufficient_query",
+          "elapsed_ms": 0.013
+        },
+        {
+          "id": "neg-06",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "insufficient_query",
+          "actual_status": "insufficient_query",
+          "elapsed_ms": 0.008
+        }
+      ]
+    },
+    "vector": {
+      "mode": "vector",
+      "indexVersion": "1c0901a695ad224e53eaa3b2bfae8f6a813dd2052ec22fff195bac25f0d72485",
+      "documentCount": 15,
+      "chunkCount": 30,
+      "totalCases": 40,
+      "positiveCases": 34,
+      "negativeCases": 6,
+      "metrics": {
+        "recall_at_1": 0.9706,
+        "recall_at_3": 1.0,
+        "mrr": 0.9853,
+        "negative_refusal_rate": 1.0,
+        "p50_latency_ms": 12.004,
+        "p95_latency_ms": 47.899
+      },
+      "groupMetrics": {
+        "en_positive": {
+          "cases": 20,
+          "recall_at_1": 0.95,
+          "recall_at_3": 1.0,
+          "mrr": 0.975
+        },
+        "zh_bilingual": {
+          "cases": 14,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "negative_refusal": {
+          "cases": 6,
+          "negative_refusal_rate": 1.0
+        }
+      },
+      "details": [
+        {
+          "id": "en-01",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-start",
+          "top_docs": [
+            "ge-dishwasher-start",
+            "ge-dishwasher-start",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 32.395
+        },
+        {
+          "id": "en-02",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-cooling",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 7.56
+        },
+        {
+          "id": "en-03",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-door",
+          "top_docs": [
+            "ge-refrigerator-door",
+            "ge-refrigerator-door",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 11.383
+        },
+        {
+          "id": "en-04",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-noise",
+          "top_docs": [
+            "ge-refrigerator-noise",
+            "ge-refrigerator-noise",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 8.278
+        },
+        {
+          "id": "en-05",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 14.144
+        },
+        {
+          "id": "en-06",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-filter",
+          "top_docs": [
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 8.67
+        },
+        {
+          "id": "en-07",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 21.608
+        },
+        {
+          "id": "en-08",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-frost"
+          ],
+          "elapsed_ms": 13.889
+        },
+        {
+          "id": "en-09",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-water-filter",
+          "top_docs": [
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 10.917
+        },
+        {
+          "id": "en-10",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-frost",
+          "top_docs": [
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 15.389
+        },
+        {
+          "id": "en-11",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 12.335
+        },
+        {
+          "id": "en-12",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-odor",
+          "top_docs": [
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-drying"
+          ],
+          "elapsed_ms": 11.672
+        },
+        {
+          "id": "en-13",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-cleaning"
+          ],
+          "elapsed_ms": 10.24
+        },
+        {
+          "id": "en-14",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-leaking",
+          "top_docs": [
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 9.189
+        },
+        {
+          "id": "en-15",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-dispenser",
+          "top_docs": [
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 8.703
+        },
+        {
+          "id": "en-16",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-drain",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 7.873
+        },
+        {
+          "id": "en-17",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "ge-refrigerator-cooling",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 7.559
+        },
+        {
+          "id": "en-18",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-noise"
+          ],
+          "elapsed_ms": 8.176
+        },
+        {
+          "id": "en-19",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 2,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying"
+          ],
+          "elapsed_ms": 7.482
+        },
+        {
+          "id": "en-20",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning"
+          ],
+          "elapsed_ms": 8.486
+        },
+        {
+          "id": "zh-01",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-drain",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 13.498
+        },
+        {
+          "id": "zh-02",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-noise",
+          "top_docs": [
+            "ge-refrigerator-noise",
+            "ge-refrigerator-noise",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 8.882
+        },
+        {
+          "id": "zh-03",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-door",
+          "top_docs": [
+            "ge-refrigerator-door",
+            "ge-refrigerator-door",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 16.951
+        },
+        {
+          "id": "zh-04",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-frost"
+          ],
+          "elapsed_ms": 18.71
+        },
+        {
+          "id": "zh-05",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-filter",
+          "top_docs": [
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 25.54
+        },
+        {
+          "id": "zh-06",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-frost"
+          ],
+          "elapsed_ms": 47.899
+        },
+        {
+          "id": "zh-07",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-water-filter",
+          "top_docs": [
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 35.397
+        },
+        {
+          "id": "zh-08",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-frost",
+          "top_docs": [
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 30.1
+        },
+        {
+          "id": "zh-09",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 19.624
+        },
+        {
+          "id": "zh-10",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-odor",
+          "top_docs": [
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-filter"
+          ],
+          "elapsed_ms": 16.106
+        },
+        {
+          "id": "zh-11",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-leaking",
+          "top_docs": [
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 20.074
+        },
+        {
+          "id": "zh-12",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 60.852
+        },
+        {
+          "id": "zh-13",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-start",
+          "top_docs": [
+            "ge-dishwasher-start",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-start"
+          ],
+          "elapsed_ms": 44.866
+        },
+        {
+          "id": "zh-14",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-cooling",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-noise"
+          ],
+          "elapsed_ms": 20.315
+        },
+        {
+          "id": "neg-01",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.04
+        },
+        {
+          "id": "neg-02",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.016
+        },
+        {
+          "id": "neg-03",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.03
+        },
+        {
+          "id": "neg-04",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 16.984
+        },
+        {
+          "id": "neg-05",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "insufficient_query",
+          "actual_status": "insufficient_query",
+          "elapsed_ms": 0.032
+        },
+        {
+          "id": "neg-06",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "insufficient_query",
+          "actual_status": "insufficient_query",
+          "elapsed_ms": 0.008
+        }
+      ],
+      "modelLoadMs": 2363.612
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "indexVersion": "1c0901a695ad224e53eaa3b2bfae8f6a813dd2052ec22fff195bac25f0d72485",
+      "documentCount": 15,
+      "chunkCount": 30,
+      "totalCases": 40,
+      "positiveCases": 34,
+      "negativeCases": 6,
+      "metrics": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "negative_refusal_rate": 1.0,
+        "p50_latency_ms": 22.002,
+        "p95_latency_ms": 54.824
+      },
+      "groupMetrics": {
+        "en_positive": {
+          "cases": 20,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "zh_bilingual": {
+          "cases": 14,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "negative_refusal": {
+          "cases": 6,
+          "negative_refusal_rate": 1.0
+        }
+      },
+      "details": [
+        {
+          "id": "en-01",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-start",
+          "top_docs": [
+            "ge-dishwasher-start",
+            "ge-dishwasher-start",
+            "ge-dishwasher-cleaning"
+          ],
+          "elapsed_ms": 9.026
+        },
+        {
+          "id": "en-02",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-cooling",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 10.125
+        },
+        {
+          "id": "en-03",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-door",
+          "top_docs": [
+            "ge-refrigerator-door",
+            "ge-refrigerator-door",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 15.942
+        },
+        {
+          "id": "en-04",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-noise",
+          "top_docs": [
+            "ge-refrigerator-noise",
+            "ge-refrigerator-noise",
+            "ge-refrigerator-dispenser"
+          ],
+          "elapsed_ms": 26.869
+        },
+        {
+          "id": "en-05",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 29.424
+        },
+        {
+          "id": "en-06",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-filter",
+          "top_docs": [
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 29.212
+        },
+        {
+          "id": "en-07",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 31.562
+        },
+        {
+          "id": "en-08",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-frost"
+          ],
+          "elapsed_ms": 23.921
+        },
+        {
+          "id": "en-09",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-water-filter",
+          "top_docs": [
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 13.364
+        },
+        {
+          "id": "en-10",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-frost",
+          "top_docs": [
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 11.209
+        },
+        {
+          "id": "en-11",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 9.353
+        },
+        {
+          "id": "en-12",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-odor",
+          "top_docs": [
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-drying"
+          ],
+          "elapsed_ms": 11.588
+        },
+        {
+          "id": "en-13",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 9.341
+        },
+        {
+          "id": "en-14",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-leaking",
+          "top_docs": [
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 8.756
+        },
+        {
+          "id": "en-15",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-dispenser",
+          "top_docs": [
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-dispenser",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 28.344
+        },
+        {
+          "id": "en-16",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-drain",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 34.787
+        },
+        {
+          "id": "en-17",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "ge-refrigerator-cooling",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 34.317
+        },
+        {
+          "id": "en-18",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "ge-refrigerator-dispenser",
+            "whirlpool-refrigerator-water-filter"
+          ],
+          "elapsed_ms": 20.875
+        },
+        {
+          "id": "en-19",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "ge-dishwasher-cleaning"
+          ],
+          "elapsed_ms": 12.18
+        },
+        {
+          "id": "en-20",
+          "group": "en_positive",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 10.598
+        },
+        {
+          "id": "zh-01",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-drain",
+          "top_docs": [
+            "ge-dishwasher-drain",
+            "ge-dishwasher-drain",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 15.889
+        },
+        {
+          "id": "zh-02",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-noise",
+          "top_docs": [
+            "ge-refrigerator-noise",
+            "ge-refrigerator-noise",
+            "ge-refrigerator-cooling"
+          ],
+          "elapsed_ms": 9.371
+        },
+        {
+          "id": "zh-03",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-door",
+          "top_docs": [
+            "ge-refrigerator-door",
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-door"
+          ],
+          "elapsed_ms": 35.175
+        },
+        {
+          "id": "zh-04",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-coils",
+          "top_docs": [
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-coils",
+            "whirlpool-refrigerator-frost"
+          ],
+          "elapsed_ms": 69.879
+        },
+        {
+          "id": "zh-05",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-filter",
+          "top_docs": [
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 48.694
+        },
+        {
+          "id": "zh-06",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-icemaker",
+          "top_docs": [
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-icemaker",
+            "whirlpool-refrigerator-frost"
+          ],
+          "elapsed_ms": 23.129
+        },
+        {
+          "id": "zh-07",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-water-filter",
+          "top_docs": [
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-water-filter",
+            "whirlpool-refrigerator-coils"
+          ],
+          "elapsed_ms": 36.539
+        },
+        {
+          "id": "zh-08",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-refrigerator-frost",
+          "top_docs": [
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-frost",
+            "whirlpool-refrigerator-icemaker"
+          ],
+          "elapsed_ms": 54.824
+        },
+        {
+          "id": "zh-09",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-drying",
+          "top_docs": [
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-drying",
+            "whirlpool-dishwasher-odor"
+          ],
+          "elapsed_ms": 46.969
+        },
+        {
+          "id": "zh-10",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "whirlpool-dishwasher-odor",
+          "top_docs": [
+            "whirlpool-dishwasher-odor",
+            "whirlpool-dishwasher-filter",
+            "whirlpool-dishwasher-filter"
+          ],
+          "elapsed_ms": 36.319
+        },
+        {
+          "id": "zh-11",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-leaking",
+          "top_docs": [
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-leaking",
+            "ge-dishwasher-drain"
+          ],
+          "elapsed_ms": 16.618
+        },
+        {
+          "id": "zh-12",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-cleaning",
+          "top_docs": [
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-cleaning",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 25.297
+        },
+        {
+          "id": "zh-13",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-dishwasher-start",
+          "top_docs": [
+            "ge-dishwasher-start",
+            "ge-dishwasher-start",
+            "ge-dishwasher-leaking"
+          ],
+          "elapsed_ms": 28.157
+        },
+        {
+          "id": "zh-14",
+          "group": "zh_bilingual",
+          "passed": true,
+          "rank": 1,
+          "expected_doc": "ge-refrigerator-cooling",
+          "top_docs": [
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-cooling",
+            "ge-refrigerator-noise"
+          ],
+          "elapsed_ms": 32.1
+        },
+        {
+          "id": "neg-01",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.085
+        },
+        {
+          "id": "neg-02",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.021
+        },
+        {
+          "id": "neg-03",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 0.052
+        },
+        {
+          "id": "neg-04",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "no_evidence",
+          "actual_status": "no_evidence",
+          "elapsed_ms": 29.308
+        },
+        {
+          "id": "neg-05",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "insufficient_query",
+          "actual_status": "insufficient_query",
+          "elapsed_ms": 0.033
+        },
+        {
+          "id": "neg-06",
+          "group": "negative_refusal",
+          "passed": true,
+          "expected_status": "insufficient_query",
+          "actual_status": "insufficient_query",
+          "elapsed_ms": 0.007
+        }
+      ],
+      "modelLoadMs": 0.002
+    }
+  }
+}

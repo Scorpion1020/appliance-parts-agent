@@ -30,4 +30,6 @@ Thumbs.db
 .idea/
 
 # 本地验收产物不包含在源代码提交中
-evals/reports/
+evals/reports/*
+!evals/reports/retrieval-benchmark-v2.json
+!evals/reports/retrieval-ablation-v3.json
